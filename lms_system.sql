@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 12, 2025 at 11:20 AM
+-- Generation Time: Nov 13, 2025 at 05:07 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -56,27 +56,6 @@ CREATE TABLE `activity_items` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `announcements`
---
-
-CREATE TABLE `announcements` (
-  `announcement_id` int(10) UNSIGNED NOT NULL,
-  `subject_id` int(10) UNSIGNED NOT NULL,
-  `instructor_id` int(10) UNSIGNED NOT NULL,
-  `content` text NOT NULL,
-  `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `announcements`
---
-
-INSERT INTO `announcements` (`announcement_id`, `subject_id`, `instructor_id`, `content`, `created_at`) VALUES
-(1, 11, 3, 'asd', '2025-11-12 18:13:45');
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `files`
 --
 
@@ -103,24 +82,6 @@ CREATE TABLE `notifications` (
   `type` enum('system','activity','submission','feedback') DEFAULT 'system',
   `is_read` tinyint(1) DEFAULT 0,
   `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `posting_teacher`
---
-
-CREATE TABLE `posting_teacher` (
-  `posting_id` int(10) UNSIGNED NOT NULL,
-  `announcement_id` int(10) UNSIGNED NOT NULL,
-  `asset_type` enum('PHOTO_VIDEO','FILE') NOT NULL,
-  `original_name` varchar(255) NOT NULL,
-  `stored_name` varchar(255) NOT NULL,
-  `file_path` varchar(255) NOT NULL,
-  `mime_type` varchar(100) DEFAULT NULL,
-  `file_size` bigint(20) UNSIGNED DEFAULT 0,
-  `uploaded_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -180,7 +141,8 @@ CREATE TABLE `subjects` (
 INSERT INTO `subjects` (`subject_id`, `instructor_id`, `title`, `description`, `class_code`, `created_at`, `is_archived`) VALUES
 (10, 1, 'Shobe', 'testing', 'Y0KMPVBQCS', '2025-11-12 00:38:56', 0),
 (11, 3, 'Ivell', '123', 'V0MTQSAQ40', '2025-11-12 02:47:50', 0),
-(12, 3, 'Ivell', 'Testing', 'IHRSY5EY70', '2025-11-12 15:37:11', 0);
+(12, 3, 'Ivell', 'Testing', 'IHRSY5EY70', '2025-11-12 15:37:11', 0),
+(13, 3, 'Testing', 'today', '1OJNRYFG99', '2025-11-13 23:49:41', 0);
 
 -- --------------------------------------------------------
 
@@ -243,12 +205,6 @@ ALTER TABLE `activity_items`
   ADD KEY `activity_id` (`activity_id`);
 
 --
--- Indexes for table `announcements`
---
-ALTER TABLE `announcements`
-  ADD PRIMARY KEY (`announcement_id`);
-
---
 -- Indexes for table `files`
 --
 ALTER TABLE `files`
@@ -262,13 +218,6 @@ ALTER TABLE `files`
 ALTER TABLE `notifications`
   ADD PRIMARY KEY (`notification_id`),
   ADD KEY `user_id` (`user_id`);
-
---
--- Indexes for table `posting_teacher`
---
-ALTER TABLE `posting_teacher`
-  ADD PRIMARY KEY (`posting_id`),
-  ADD KEY `announcement_id` (`announcement_id`);
 
 --
 -- Indexes for table `roles`
@@ -325,12 +274,6 @@ ALTER TABLE `activity_items`
   MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `announcements`
---
-ALTER TABLE `announcements`
-  MODIFY `announcement_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
 -- AUTO_INCREMENT for table `files`
 --
 ALTER TABLE `files`
@@ -341,12 +284,6 @@ ALTER TABLE `files`
 --
 ALTER TABLE `notifications`
   MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `posting_teacher`
---
-ALTER TABLE `posting_teacher`
-  MODIFY `posting_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -364,7 +301,7 @@ ALTER TABLE `student_subjects`
 -- AUTO_INCREMENT for table `subjects`
 --
 ALTER TABLE `subjects`
-  MODIFY `subject_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `subject_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `submissions`
@@ -407,12 +344,6 @@ ALTER TABLE `files`
 --
 ALTER TABLE `notifications`
   ADD CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
-
---
--- Constraints for table `posting_teacher`
---
-ALTER TABLE `posting_teacher`
-  ADD CONSTRAINT `fk_posting_teacher_announcement` FOREIGN KEY (`announcement_id`) REFERENCES `announcements` (`announcement_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `student_subjects`
